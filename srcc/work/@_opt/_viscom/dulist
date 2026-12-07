@@ -1,0 +1,6 @@
+1 14 mytrafficcompo 4 fast 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 0 80 0 0 75 0
+1 4 sram 3 bhv 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 1 65 0 0 87 0
+1 17 trafficcontroller 3 bhv 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 1 65 0 0 280 0
+1 8 sevenseg 3 bhv 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 1 65 0 0 43 0
+1 9 top_level 3 bhv 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 1 65 0 0 801 0
+1 12 tb_top_level 3 bhv 58 /home/muhammad-ahmad/TrafficLightController_FPGA/srcc/work 1 65 0 0 280 0

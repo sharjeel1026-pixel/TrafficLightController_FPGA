@@ -1,6 +1,0 @@
-1 14 mytrafficcompo 4 fast 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 0 80 0 0 67 0
-1 4 sram 3 bhv 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 1 65 0 0 78 0
-1 17 trafficcontroller 3 bhv 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 1 65 0 0 302 0
-1 8 sevenseg 3 bhv 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 1 65 0 0 43 0
-1 9 top_level 3 bhv 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 1 65 0 0 816 0
-1 12 tb_top_level 3 bhv 67 /home/muhammad-ahmad/TrafficLightController_FPGA/traffic_light/work 1 65 0 0 580 0

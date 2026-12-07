@@ -1,0 +1,498 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% =========================================================
+% THEME
+% =========================================================
+\usetheme{metropolis}
+
+% =========================================================
+% COLORS — SOLARIZED LIGHT STYLE
+% =========================================================
+\usepackage{xcolor}
+\definecolor{SolarBase3}{HTML}{FFFFFF} % Changed from FDF6E3 to White
+\definecolor{SolarBase2}{HTML}{EEE8D5}
+\definecolor{SolarBase01}{HTML}{586E75}
+\definecolor{SolarBlue}{HTML}{268BD2}
+\definecolor{SolarCyan}{HTML}{2AA198}
+\definecolor{SolarOrange}{HTML}{CB4B16}
+
+\setbeamercolor{background canvas}{bg=SolarBase3}
+\setbeamercolor{normal text}{fg=SolarBase01,bg=SolarBase3}
+\setbeamercolor{frametitle}{fg=white,bg=SolarBlue}
+\setbeamercolor{title}{fg=SolarBlue}
+\setbeamercolor{block title}{fg=white,bg=SolarCyan}
+\setbeamercolor{block body}{bg=SolarBase2}
+\setbeamercolor{structure}{fg=SolarBlue}
+\setbeamercolor{section in toc}{fg=SolarBlue}
+
+
+% =========================================================
+% FONTS
+% =========================================================
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+
+% =========================================================
+% REMOVE NAVIGATION SYMBOLS
+% =========================================================
+\setbeamertemplate{navigation symbols}{}
+
+% =========================================================
+% PACKAGES
+% =========================================================
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+% =========================================================
+% SPACING
+% =========================================================
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setlength{\leftmargini}{0.9em}
+\setlength{\leftmarginii}{1.3em}
+
+% =========================================================
+% BULLETS
+% =========================================================
+\setbeamertemplate{itemize item}{
+\color{SolarOrange}$\blacktriangleright$
+}
+\setbeamertemplate{itemize subitem}{
+\color{SolarCyan}$\bullet$
+}
+
+% =========================================================
+% SECTION TRANSITION FRAME
+% =========================================================
+\AtBeginSection[]{
+\begin{frame}[plain]
+\vfill
+\centering
+{\Huge\color{SolarBlue}\insertsection}
+\vfill
+\end{frame}
+}
+
+% =========================================================
+% TITLE
+% =========================================================
+\title{An HLSM-Based Traffic Intersection Controller\\with Priority Pedestrian Crossing\\and Emergency Override}
+\subtitle{CPE-344: Digital System Design}
+
+% Drop-in replacement: Authors side-by-side with balanced horizontal spacing
+% Shifted up by 1cm using a negative vertical space wrapper
+\author{%
+  \vbox{%
+    \vspace{-1.0cm}% Uplifts the name row by exactly 1cm
+    \begin{tabular}{c @{\hspace{5cm}} c}
+      \hspace{0.7cm}
+      \textbf{Muhammad Ahmad} & \textbf{Sharjeel} \\
+      {\small(FA23-BCE-113)} & {\small(FA23-BCE-125)}
+    \end{tabular}
+  }%
+}
+\date{}
+
+% Downlifts the university name by exactly 1cm using an inline vertical space
+\institute{%
+  \vspace{1.0cm}% Downlifts the institute text by exactly 1cm
+  \large Computer Engineering Department\\COMSATS University Islamabad -- Lahore Campus%
+}
+
+% =========================================================
+% CUSTOM FOOTER (Moved before \begin{document} for correct initialization)
+% =========================================================
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.20\paperwidth, ht=2.5ex, dp=1.5ex,
+                           leftskip=0.3cm]{author in head/foot}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.60\paperwidth, ht=2.5ex, dp=1.5ex,
+                           center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}%
+      \textbf{Traffic Intersection Controller}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.20\paperwidth, ht=2.5ex, dp=1.5ex,
+                           rightskip=0.3cm, right]{date in head/foot}%
+      \usebeamerfont{date in head/foot}%
+      \insertframenumber{} / \inserttotalframenumber%
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+% =========================================================
+% TITLE FRAME
+% =========================================================
+{ % Opening brace isolates the background template to this frame only
+\setbeamertemplate{background canvas}{%
+  \vbox to \paperheight{%
+    \vfill%
+    \hbox to \paperwidth{%
+      \hfill%
+      \includegraphics[width=1.5cm]{images/uni_logo.png}%
+      \hspace{3.5cm}% Right padding from edge
+    }%
+    \vspace{0.7cm}% Bottom padding from edge
+  }%
+}
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+} % Closing brace restores the default clean background for all next slides
+
+% =========================================================
+% OUTLINE
+% =========================================================
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+% =========================================================
+% SECTION 1 — INTRODUCTION
+% =========================================================
+\section{Introduction}
+
+\begin{frame}{Problem Statement}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \textbf{Challenge:} Conventional traffic controllers use fixed, symmetric green intervals hardcoded into the logic
+        \item A main road with continuous high-density traffic and a side street used occasionally receive \textbf{identical green durations}
+        \item Adjusting behaviour requires modifying source and \textbf{reprogramming hardware} --- impractical in deployment
+        \item Real intersections must handle \textbf{asynchronous events}: pedestrian requests and emergency conditions
+    \end{itemize}
+    \vspace{0.3cm}
+    \begin{center}
+        \small\textit{Solution: An HLSM-based controller with programmable green durations, latched pedestrian crossing, and seamless emergency override}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Key Objectives}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \textbf{Primary Goals:}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item 8-state HLSM for four-way intersection
+            \item Programmable NS/EW green durations
+            \item Fixed safety clearance intervals
+            \item Latched pedestrian crossing service
+            \item Emergency all-red override
+        \end{itemize}
+        \column{0.48\textwidth}
+        \textbf{Technical Requirements:}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item FPGA implementation (DE2-115 Cyclone IV)
+            \item On-chip SRAM for runtime parameters
+            \item 1 Hz tick from 50 MHz clock
+            \item 7-segment countdown display
+            \item ModelSim verification + hardware testing
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+
+% =========================================================
+% SECTION 3 — STATE MACHINE
+% =========================================================
+\section{8-State HLSM Design}
+
+\begin{frame}{FSM State Transition Diagram}
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.78\textheight,keepaspectratio]{images/fsm.png}
+\end{frame}
+
+\begin{frame}{State Details}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|l|c|l|}
+        \hline
+        \rowcolor{black}
+        \textcolor{white}{\textbf{State}} &
+        \textcolor{white}{\textbf{Name}} &
+        \textcolor{white}{\textbf{Duration}} &
+        \textcolor{white}{\textbf{Road Outputs}} \\
+        \hline
+        S0 & NS Green      & SW[3:0] (1--15\,s) & NS=G, EW=R \\
+        \hline
+        S1 & NS Yellow     & 3\,s (fixed)       & NS=Y, EW=R \\
+        \hline
+        S2 & All-Red 1     & 2\,s (fixed)       & NS=R, EW=R \\
+        \hline
+        S3 & EW Green      & SW[7:4] (1--15\,s) & NS=R, EW=G \\
+        \hline
+        S4 & EW Yellow     & 3\,s (fixed)       & NS=R, EW=Y \\
+        \hline
+        S5 & All-Red 2     & 2\,s (fixed)       & NS=R, EW=R \\
+        \hline
+        S6 & Ped Walk      & 6\,s (fixed)       & NS=R, EW=R, Walk \\
+        \hline
+        S7 & Ped Clear     & 2\,s (fixed)       & NS=R, EW=R \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item Yellow and all-red are \textbf{non-adjustable safety constants}
+        \item Green durations load from SRAM on entry; \textbf{minimum clamped to 1\,s}
+    \end{itemize}
+\end{frame}
+
+% =========================================================
+% SECTION 4 — KEY FEATURES
+% =========================================================
+\section{Key Features}
+
+\begin{frame}{Clock Divider Component}
+    \textbf{Frequency Scaling Mechanism:}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \texttt{CLK\_50MHz} input $\rightarrow$ {Tick\_1Hz} output
+        \item \textbf{Calculation:} $\frac{50\,\text{MHz}}{50,000,000} = 1\,\text{Hz}$
+        \item \textbf{Period:} $T = \frac{1}{1\,\text{Hz}} = 1\,\text{s}$ tick interval
+        \item Counter resets automatically upon reaching terminal value
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Key Behaviour:}
+    \begin{itemize}\setlength\itemsep{3pt}
+        \item Drives downstream timers with precise \textbf{1\,s intervals}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Programmable Green Intervals via SRAM}
+    \textbf{Switch Loader Mechanism:}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \texttt{SW[3:0]} $\rightarrow$ NS green duration
+        \item \texttt{SW[7:4]} $\rightarrow$ EW green duration
+        \item Continuously written into on-chip SRAM
+        \item Toggle [0]: write to address 0 (NS)
+        \item Toggle [1]: write to address 1 (EW)
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Key Behaviour:}
+    \begin{itemize}\setlength\itemsep{3pt}
+        \item Changes take effect at \textbf{next green entry}
+        \item Currently active phase not interrupted
+        \item Zero value clamped to \textbf{1\,s minimum}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Pedestrian Crossing Request}
+    \textbf{Behaviour:}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item KEY[0] press latches \texttt{ped\_req}
+        \item LEDR[7] acknowledges immediately
+        \item \textbf{Active phase not interrupted}
+        \item Served at next all-red (S2 or S5)
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Walk Sequence:}
+    \begin{itemize}\setlength\itemsep{3pt}
+        \item S6: Walk signal active (6\,s)
+        \item S7: Clearance buffer (2\,s)
+        \item Returns to S0 after completion
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Emergency Override}
+    \textbf{How It Works:}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item KEY[1] held low $\to$ emergency active
+        \item Output process forces ALL signals red
+        \item LEDR[8] lights to indicate override
+        \item \textbf{State register untouched}
+        \item Countdown timer \textbf{not disturbed}
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Seamless Recovery:}
+    \begin{itemize}\setlength\itemsep{3pt}
+        \item Release KEY[1] $\to$ immediate resume
+        \item Controller continues from interrupted state
+        \item No reset or re-initialisation needed
+    \end{itemize}
+\end{frame}
+
+% =========================================================
+% SECTION 2 — SYSTEM ARCHITECTURE
+% =========================================================
+\section{System Architecture}
+
+\begin{frame}{System Block Diagram}
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/architecture.png}
+\end{frame}
+
+\begin{frame}{FPGA (Terasic DE2-115) Interface Key Mapping}
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/de2-115.png}
+\end{frame}
+
+
+
+\begin{frame}{Development Tools}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \textbf{Quartus II -- Synthesis}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item Target: Cyclone IV EP4CE115F29C7
+            \item 5 VHDL source files compiled
+            \item Technology mapping + place-and-route
+            \item Bitstream via USB-Blaster JTAG
+        \end{itemize}
+        \column{0.48\textwidth}
+        \textbf{ModelSim -- Verification}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item Testbench: \texttt{tb\_top\_level}
+            \item Accelerated clock (divisor = 10)
+            \item 5 independent test scenarios
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+% SECTION 5 — SIMULATION
+% =========================================================
+\section{Simulation Verification}
+
+\begin{frame}{Verification Methodology}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \textbf{Scenario 1:} Normal cycle (NS/EW green, yellow, all-red)
+        \item \textbf{Scenario 2:} Runtime reprogramming during active green
+        \item \textbf{Scenario 3:} Pedestrian request latched and served at all-red
+        \item \textbf{Scenario 4:} Emergency override with seamless recovery
+        \item \textbf{Scenario 5:} Zero duration guard (minimum 1\,s clamp)
+    \end{itemize}
+    \vspace{0.3cm}
+    \centering
+    \small Testbench: \texttt{tb\_top\_level} with \texttt{clk\_divisor = 10} (accelerated simulation)
+\end{frame}
+
+\begin{frame}{Scenario 1 -- Normal Cycle}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/s1.png}
+\end{frame}
+
+\begin{frame}{Scenario 2 -- Runtime Reprogramming}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/s2.png}
+\end{frame}
+
+\begin{frame}{Scenario 3 -- Pedestrian Request}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/s3.png}
+\end{frame}
+
+\begin{frame}{Scenario 4 -- Emergency Override}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/s4.png}
+
+\end{frame}
+
+\begin{frame}{Scenario 5 -- Zero Duration Guard}
+    \includegraphics[width=0.95\textwidth,height=0.78\textheight,keepaspectratio]{images/s5.png}
+\end{frame}
+
+% =========================================================
+% SECTION 6 — PRACTICAL APPLICATIONS
+% =========================================================
+\section{Practical Applications}
+
+\begin{frame}{Practical Applications}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \textbf{Deployment Scenarios:}
+        \begin{itemize}\setlength\itemsep{4pt}
+            \item Digital design courses and FPGA labs
+            \item Campus traffic demonstrations
+            \item Private estate roads and car parks
+            \item School crossing zones
+        \end{itemize}
+        \column{0.48\textwidth}
+        \textbf{Key Advantages:}
+        \begin{itemize}\setlength\itemsep{4pt}
+            \item No external driver hardware needed
+            \item 5 self-contained VHDL source files
+            \item Affordable single-board solution
+            \item Open-source starting point for institutions
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+% SECTION 7 — SDG ALIGNMENT
+% =========================================================
+\section{Sustainable Development Goals}
+
+\begin{frame}{SDG Alignment}
+    \begin{columns}[T]
+        \column{0.33\textwidth}
+        \textbf{SDG 7 -- Clean Energy}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item Reduced idle time
+            \item Lower fuel consumption
+            \item Less carbon emissions
+        \end{itemize}
+        \column{0.33\textwidth}
+        \textbf{SDG 9 -- Innovation}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item Reconfigurable logic
+            \item Open VHDL design
+            \item Adaptable infrastructure
+        \end{itemize}
+        \column{0.33\textwidth}
+        \textbf{SDG 11 -- Sustainable Cities}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \item Adaptive signal timing
+            \item Safe pedestrian crossing
+            \item Emergency clearance
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+% SECTION 8 — CONCLUSIONS
+% =========================================================
+\section{Conclusions}
+
+\begin{frame}{Key Achievements}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \textbf{Technical Success:}
+        \begin{itemize}\setlength\itemsep{4pt}
+            \item 8-state HLSM fully implemented
+            \item Programmable green via on-chip SRAM
+            \item Fixed safety constants (yellow 3\,s, all-red 2\,s)
+            \item Verified across 5 test scenarios
+        \end{itemize}
+        \column{0.48\textwidth}
+        \textbf{Feature Highlights:}
+        \begin{itemize}\setlength\itemsep{4pt}
+            \item Latched pedestrian crossing service
+            \item Seamless emergency override
+            \item 7-segment real-time countdown
+            \item SDG 7, 9 and 11 alignment
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+
+
+% =========================================================
+% QUESTIONS
+% =========================================================
+\begin{frame}{Questions?}
+    \vspace{0.4cm}
+    \centering
+    \LARGE\textbf{Questions and Discussion}
+    \vspace{0.7cm}
+    \normalsize
+    \begin{tabular}{ll}
+        \textbf{Course:}  & CPE-344: Digital System Design \\[6pt]
+        \textbf{Semester:} & Spring 2026 \\[6pt]
+        \textbf{Supervisor:} & Engr. Moazzam Ali Sahi \\[6pt]
+    \end{tabular}
+\end{frame}
+
+\end{document}

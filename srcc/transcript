@@ -1,0 +1,44 @@
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# ** Note: (vsim-220) '/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# vsim work.tb_top_level 
+# Start time: 17:40:53 on Jun 21,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_top_level(bhv)#1
+# Loading ieee.std_logic_arith(body)
+# Loading ieee.std_logic_unsigned(body)
+# Loading ieee.numeric_std(body)
+# Loading work.mytrafficcompo
+# Loading work.top_level(bhv)#1
+add wave /tb_top_level/CLOCK_50
+add wave /tb_top_level/Reset
+add wave /tb_top_level/KEY
+add wave /tb_top_level/SW
+add wave /tb_top_level/LEDR
+add wave /tb_top_level/HEX0
+add wave /tb_top_level/HEX1
+add wave /tb_top_level/HEX2
+add wave /tb_top_level/UUT/sig_tick
+add wave /tb_top_level/UUT/U2/current_state
+add wave /tb_top_level/UUT/U2/count
+run 15000ns
+wave zoom full
+# {0 ns} {15750 ns}
+# End time: 17:42:50 on Jun 21,2026, Elapsed time: 0:01:57
+# Errors: 0, Warnings: 0

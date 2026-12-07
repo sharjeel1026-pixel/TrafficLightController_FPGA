@@ -1,0 +1,24 @@
+cd /home/muhammad-ahmad/TrafficLightController_FPGA/srcc
+rm -rf work
+/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/bin/vlib work
+/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/bin/vcom -work work myTrafficCompo.vhd SRAM.vhd TrafficController.vhd sevenSeg.vhd top_level.vhd
+/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/bin/vcom -2008 -work work tb_top_level.vhd
+
+
+
+/home/muhammad-ahmad/altera_lite/25.1std/questa_fse/bin/vsim work.tb_top_level
+
+
+add wave /tb_top_level/CLOCK_50
+add wave /tb_top_level/Reset
+add wave /tb_top_level/KEY
+add wave /tb_top_level/SW
+add wave /tb_top_level/LEDR
+add wave /tb_top_level/HEX0
+add wave /tb_top_level/HEX1
+add wave /tb_top_level/HEX2
+add wave /tb_top_level/UUT/sig_tick
+add wave /tb_top_level/UUT/U2/current_state
+add wave /tb_top_level/UUT/U2/count
+run 15000ns
+wave zoom full
