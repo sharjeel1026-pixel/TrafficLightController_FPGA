@@ -1,8 +1,0 @@
-\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
-\beamer@sectionintoc {2}{System Architecture}{6}{0}{2}
-\beamer@sectionintoc {3}{8-State HLSM Design}{10}{0}{3}
-\beamer@sectionintoc {4}{Key Features}{13}{0}{4}
-\beamer@sectionintoc {5}{Simulation Verification}{17}{0}{5}
-\beamer@sectionintoc {6}{Practical Applications}{24}{0}{6}
-\beamer@sectionintoc {7}{Sustainable Development Goals}{26}{0}{7}
-\beamer@sectionintoc {8}{Conclusions}{28}{0}{8}

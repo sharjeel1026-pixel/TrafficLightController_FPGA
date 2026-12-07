@@ -25,12 +25,12 @@ architecture bhv of top_level is
     signal sw_toggle      : std_logic;
     
 	signal sig_write      : std_logic;
-    signal sig_write_addr : std_logic_vector(3 downto 0);
-    signal sig_data_in    : std_logic_vector(31 downto 0);
+    signal sig_write_addr : std_logic_vector(0 downto 0);
+    signal sig_data_in    : std_logic_vector(3 downto 0);
     
 	signal sig_read       : std_logic;
-    signal sig_read_addr  : std_logic_vector(3 downto 0);
-    signal sig_data_out   : std_logic_vector(31 downto 0);
+    signal sig_read_addr  : std_logic_vector(0 downto 0);
+    signal sig_data_out   : std_logic_vector(3 downto 0);
     
 	signal sig_ns         : std_logic_vector(2 downto 0);
     signal sig_ew         : std_logic_vector(2 downto 0);
@@ -79,15 +79,15 @@ begin
     begin
         if Reset = '1' then
             sw_toggle      <= '0';   
-            sig_write_addr <= "0000";
+            sig_write_addr <= "0";
             sig_data_in    <= (others => '0');
         elsif rising_edge(CLOCK_50) then
             if sw_toggle = '0' then
-                sig_write_addr <= "0000";
-                sig_data_in    <= "0000000000000000000000000000" & SW(3 downto 0);
+                sig_write_addr <= "0";
+                sig_data_in    <= SW(3 downto 0);
             else
-                sig_write_addr <= "0001";
-                sig_data_in    <= "0000000000000000000000000000" & SW(7 downto 4);
+                sig_write_addr <= "1";
+                sig_data_in    <= SW(7 downto 4);
             end if;
             sw_toggle <= not sw_toggle; -- toggling because we can write at one data at a time
         end if;

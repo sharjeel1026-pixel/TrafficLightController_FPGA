@@ -1,7 +1,0 @@
-\contentsline {figure}{\numberline {1}{\ignorespaces Terasic DE2-115 FPGA Development Board}}{8}{figure.caption.2}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Eight-State HLSM State Transition Diagram}}{13}{figure.caption.4}%
-\contentsline {figure}{\numberline {3}{\ignorespaces ModelSim Waveform -- Scenario 1: Normal Cycle}}{14}{figure.caption.5}%
-\contentsline {figure}{\numberline {4}{\ignorespaces ModelSim Waveform -- Scenario 2: Runtime Reprogramming}}{14}{figure.caption.6}%
-\contentsline {figure}{\numberline {5}{\ignorespaces ModelSim Waveform -- Scenario 3: Pedestrian Request}}{15}{figure.caption.7}%
-\contentsline {figure}{\numberline {6}{\ignorespaces ModelSim Waveform -- Scenario 4: Emergency Override}}{15}{figure.caption.8}%
-\contentsline {figure}{\numberline {7}{\ignorespaces ModelSim Waveform -- Scenario 5: Zero Duration Guard}}{15}{figure.caption.9}%

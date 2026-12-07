@@ -6,19 +6,19 @@ use ieee.std_logic_unsigned.all;
 entity SRAM is
 	-- compile-time, generate the hardware structure 
     generic(
-        width : integer := 32;
-        depth : integer := 16;
-        addr  : integer := 4
+        width : integer := 4;
+        depth : integer := 2;
+        addr  : integer := 1
     );
     port(
         Clock      : in  std_logic;
         Enable     : in  std_logic;
         Read       : in  std_logic;
         Write      : in  std_logic;
-        Read_Addr  : in  std_logic_vector(3 downto 0);
-        Write_Addr : in  std_logic_vector(3 downto 0);
-        Data_in    : in  std_logic_vector(31 downto 0);
-        Data_out   : out std_logic_vector(31 downto 0)
+        Read_Addr  : in  std_logic_vector(addr-1 downto 0);
+        Write_Addr : in  std_logic_vector(addr-1 downto 0);
+        Data_in    : in  std_logic_vector(width-1 downto 0);
+        Data_out   : out std_logic_vector(width-1 downto 0)
     );
 end SRAM;
 

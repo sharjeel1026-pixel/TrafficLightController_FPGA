@@ -1,13 +1,13 @@
-Analysis & Synthesis Status : Successful - Wed May 06 17:27:00 2026
-Quartus II 64-Bit Version : 13.1.0 Build 162 10/23/2013 SJ Web Edition
+Analysis & Synthesis Status : Successful - Wed Jun 17 12:14:22 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : top_level
 Top-level Entity Name : top_level
 Family : Cyclone IV E
-Total logic elements : 121
-    Total combinational functions : 108
+Total logic elements : 120
+    Total combinational functions : 107
     Dedicated logic registers : 57
 Total registers : 57
-Total pins : 43
+Total pins : 42
 Total virtual pins : 0
 Total memory bits : 0
 Embedded Multiplier 9-bit elements : 0

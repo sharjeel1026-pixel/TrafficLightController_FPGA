@@ -9,9 +9,9 @@ entity TrafficController is
         tick         : in  std_logic;   -- 1 Hz clock tick 
         KEY_ped      : in  std_logic;   -- pedestrian request_KEY0
         KEY_emerg    : in  std_logic;   -- emergency_KEY1
-        green_time   : in  std_logic_vector(31 downto 0);  -- SRAM Data_out;
+        green_time   : in  std_logic_vector(3 downto 0);  -- SRAM Data_out;
         Read         : out std_logic;   -- SRAM read enable
-        Read_Addr    : out std_logic_vector(3 downto 0);   -- SRAM address
+        Read_Addr    : out std_logic_vector(0 downto 0);   -- SRAM address
         ns_lights    : out std_logic_vector(2 downto 0);   -- 2 1 0 
         ew_lights    : out std_logic_vector(2 downto 0);   -- R Y G 
         ped_walk     : out std_logic;   -- pedestrian walk
@@ -58,10 +58,10 @@ begin
 					
                     case next_state is  -- load countdown for the next state
                         when st_ns_green | st_ew_green =>  
-                            if green_time(3 downto 0) = "0000" then
+                            if green_time = "0000" then
                                 count <= "0001";  -- 1sec minimum (safety guard)
                             else
-                                count <= green_time(3 downto 0);
+                                count <= green_time;
                             end if;
                         when st_ns_yellow | st_ew_yellow => -- yellow always 3 seconds
                             count <= "0011";
@@ -77,10 +77,10 @@ begin
 					case current_state is    -- reload count for whichever state we are at
 						-- -- same logic as above
 						when st_ns_green | st_ew_green =>   
-                            if green_time(3 downto 0) = "0000" then
+                            if green_time = "0000" then
                                 count <= "0001";
                             else
-                                count <= green_time(3 downto 0);
+                                count <= green_time;
                             end if; 
                         when st_ns_yellow | st_ew_yellow =>
                             count <= "0011"; 
@@ -138,7 +138,7 @@ begin
     begin
 		
 		-- default
-        Read_Addr    <= "0000"; -- NS green duration (addr 0)
+        Read_Addr    <= "0"; -- NS green duration (addr 0)
         ns_lights    <= "100";
         ew_lights    <= "100";
         ped_walk     <= '0';
@@ -153,35 +153,35 @@ begin
 			
             when st_ns_green  => 
 					state_code <= "000"; 
-					Read_Addr <= "0000";  --  prefetch Read_Addr for next 
+					Read_Addr <= "0";  --  prefetch Read_Addr for next 
 				
             when st_ns_yellow => 
 					state_code <= "001";
-					Read_Addr <= "0001"; -- prefetch 
+					Read_Addr <= "1"; -- prefetch 
 						
             when st_all_red_1 =>
 					state_code <= "010";
-					Read_Addr <= "0001"; -- prefetch 
+					Read_Addr <= "1"; -- prefetch 
 					
             when st_ew_green  => 
 					state_code <= "011";
-					Read_Addr <= "0001";
+					Read_Addr <= "1";
 			
-			when st_ew_yellow =>
-					state_code <= "100"
-					Read_Addr <= "0000";					
+				when st_ew_yellow =>
+					state_code <= "100";
+					Read_Addr <= "0";					
 					
             when st_all_red_2 => 
 					state_code <= "101"; 	
-					Read_Addr <= "0000";  
+					Read_Addr <= "0";  
 					
             when st_ped_walk  => 
 					state_code <= "110"; 
-					Read_Addr <= "0000";  					
+					Read_Addr <= "0";  					
 					
             when st_ped_clear =>
 					state_code <= "111"; 
-					Read_Addr <= "0000";				
+					Read_Addr <= "0";				
         end case;
 
         if KEY_emerg = '0' then    -- KEY1(active-low)
